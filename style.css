@@ -1,0 +1,150 @@
+/* Menu Lateral — cores quentes da Lyvia */
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #FBF3E4; /* marfim quente */
+  color: #38251A;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.app { display: flex; min-height: 100vh; }
+
+/* ===== MENU LATERAL ===== */
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: #2C1E14;
+  color: #FFF3DC;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar h1 { font-size: 20px; }
+.handle { color: #C9A87C; font-size: 13px; margin-bottom: 18px; }
+
+.tab-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  color: #FFF3DC;
+  padding: 13px 14px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.tab-btn:hover { background: rgba(255, 248, 231, .1); }
+
+.tab-btn.active {
+  background: linear-gradient(90deg, #B5651D, #722F37);
+  color: #FFF8E7;
+}
+
+.motto {
+  margin-top: auto;
+  color: #FFD98A;
+  font-size: 14px;
+  border: 1px solid rgba(212, 175, 55, .4);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* ===== CONTEÚDO AO LADO ===== */
+main { flex: 1; padding: 36px; min-width: 0; }
+.panel { display: none; }
+.panel.active { display: block; animation: subir .4s ease; }
+.panel h2 { font-size: 34px; margin-bottom: 12px; color: #722F37; }
+.panel p { line-height: 1.7; max-width: 55ch; }
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* coisas do celular: escondidas no computador */
+.menu-btn, .bottom-nav, .scrim { display: none; }
+
+/* ===== CELULAR: gaveta do lado + barra de baixo ===== */
+@media (max-width: 720px) {
+
+  /* o menu lateral vira gaveta: fora da tela, abre do lado */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: min(84vw, 300px);
+    height: 100dvh;
+    z-index: 50;
+    overflow-y: auto;
+    transform: translateX(-106%);
+    transition: transform .35s ease;
+    box-shadow: 24px 0 48px rgba(28, 16, 8, .35);
+  }
+  body.menu-open .sidebar { transform: none; }
+  body.menu-open { overflow: hidden; }
+
+  /* fundo escuro atrás da gaveta */
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(28, 16, 8, .55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  body.menu-open .scrim { opacity: 1; pointer-events: auto; }
+
+  /* botão que abre a gaveta */
+  .menu-btn {
+    display: inline-block;
+    background: #2C1E14;
+    color: #FFF3DC;
+    border: 1px solid rgba(212, 175, 55, .45);
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-weight: bold;
+    font-size: 15px;
+    min-height: 48px;
+    margin-bottom: 18px;
+  }
+
+  /* conteúdo usa a tela inteira, sem apertar */
+  main { padding: 18px 16px 104px; }
+  .panel h2 { font-size: 27px; }
+  .tab-btn { min-height: 54px; }
+
+  /* barra de baixo: abas com nome, no alcance do dedão */
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 45;
+    background: #2C1E14;
+    border-top: 1px solid rgba(212, 175, 55, .4);
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-btn {
+    background: transparent;
+    border: 0;
+    border-radius: 13px;
+    color: #C9A87C;
+    padding: 12px 2px;
+    min-height: 56px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  .bottom-btn.active {
+    background: linear-gradient(135deg, #B5651D, #722F37);
+    color: #FFF8E7;
+  }
+}
