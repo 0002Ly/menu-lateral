@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Menu Lateral — Lyvia Oliveira</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- fundo escuro atrás da gaveta, só no celular -->
+    <div class="scrim" id="scrim"></div>
+
+    <!-- MENU DO LADO: todas as abas à vista.
+         No celular, ele vira uma gaveta que abre do lado. -->
+    <aside class="sidebar" id="sidebar">
+      <h1>Lyvia Oliveira</h1>
+      <p class="handle">@lyvia.ads · ADS</p>
+
+      <nav>
+        <button class="tab-btn active" data-tab="inicio">Início</button>
+        <button class="tab-btn" data-tab="sobre">Sobre mim</button>
+        <button class="tab-btn" data-tab="projetos">Projetos</button>
+        <button class="tab-btn" data-tab="estudos">Estudos</button>
+      </nav>
+
+      <p class="motto">Presença, foco e evolução</p>
+    </aside>
+
+    <!-- CONTEÚDO: abre ao lado do menu -->
+    <main>
+      <!-- botão que abre a gaveta, só aparece no celular -->
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+
+      <section class="panel active" id="panel-inicio">
+        <h2>Menu do lado, tudo à vista.</h2>
+        <p>Tem gente que coloca o menu em cima. Eu coloco do lado:
+           fácil de visualizar, todas as abas de uma vez.
+           No celular, o menu abre como gaveta do lado e as abas
+           ficam na barra de baixo, com nome.</p>
+      </section>
+
+      <section class="panel" id="panel-sobre">
+        <h2>Sobre mim</h2>
+        <p>Sou a Lyvia Oliveira, formanda em Análise e
+           Desenvolvimento de Sistemas (ADS).</p>
+      </section>
+
+      <section class="panel" id="panel-projetos">
+        <h2>Projetos</h2>
+        <p>Controle de Leitura, Meu Portfólio, Blog,
+           Jogo de Obstáculos — e este Menu Lateral.</p>
+      </section>
+
+      <section class="panel" id="panel-estudos">
+        <h2>Estudos</h2>
+        <p>JavaScript, HTML, CSS e C++. Um commit por dia.</p>
+      </section>
+    </main>
+
+    <!-- BARRA DE BAIXO: só no celular, abas com nome -->
+    <nav class="bottom-nav">
+      <button class="bottom-btn active" data-tab="inicio">Início</button>
+      <button class="bottom-btn" data-tab="sobre">Sobre</button>
+      <button class="bottom-btn" data-tab="projetos">Projetos</button>
+      <button class="bottom-btn" data-tab="estudos">Estudos</button>
+    </nav>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
